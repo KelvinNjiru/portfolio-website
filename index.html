@@ -4,66 +4,150 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelvin Njiru | Networking and DevOps student</title>
-<meta name="description" content="Kelvin Njiru, a networking and DevOps student in Nairobi. Projects, resume and contact.">
+<meta name="description" content="Kelvin Njiru, networking and DevOps student in Nairobi, looking for a DevOps internship. Projects, resume and contact.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f5f8fa;--ink:#132530;--soft:#4d6370;--line:#cfdbe2;--link:#0b668c;--up:#13764a}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1c24;--ink:#e6eef2;--soft:#9db1bd;--line:#29404d;--link:#6cc5e8;--up:#5fd39a}}
+:root{color-scheme:light dark;--bg:#eef2f6;--panel:#fff;--ink:#12203a;--soft:#4c5a73;--line:#cbd4e1;--blue:#1d4fd7;--on:#fff;--cable:#e5a800;--ok:#11734a;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#101a2e;--panel:#18253f;--ink:#e8eefb;--soft:#a7b5d0;--line:#30416a;--blue:#8fb0ff;--on:#0d1730;--cable:#f5c542;--ok:#62d6a0;--bad:#ff938a}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
-main{max-width:42rem;margin:auto;padding:4rem 1.25rem 3rem}
-h1{font-size:2.5rem;line-height:1.1;margin:0 0 .75rem}
-h2{font-size:1.25rem;margin:3rem 0 0;padding-bottom:.5rem;border-bottom:2px solid var(--ink)}
-h3{font-size:1.0625rem;margin:0}
-p{margin:.4rem 0}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:1.25rem}
-article{padding:1.25rem 0;border-bottom:1px solid var(--line)}
-.stack{color:var(--soft);font-size:.9375rem}
-pre{margin:.9rem 0;padding:.25rem 0 .25rem 1rem;border-left:3px solid var(--up);font:.875rem/1.7 "IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap}
-pre b{color:var(--up);font-weight:400}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:68rem;margin:auto;padding:0 1.25rem}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cable);outline-offset:3px}
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+.bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding-block:.8rem}
+.bar nav{display:flex;gap:1.25rem}
+.bar a{color:var(--ink);text-decoration:none}.bar a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:2.5rem;align-items:center;padding-block:4rem}
+h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0 0 1rem}
+h2{font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem}
+h3{font-size:1.25rem;margin:0 0 .35rem}
+p{margin:0 0 .8rem;max-width:36rem}
+.soft{color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{font:600 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:.7rem 1.1rem;border-radius:6px;border:2px solid var(--blue);background:var(--blue);color:var(--on);text-decoration:none;cursor:pointer}
+.btn.alt{background:none;color:var(--blue)}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+.net{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:center}
+.node{border:2px solid var(--ink);border-radius:8px;padding:.5rem .7rem;line-height:1.3}
+.link{border-top:4px dashed var(--bad);position:relative;height:0}
+.up .link{border-top:4px solid var(--cable)}
+pre{font:.82rem/1.7 "IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap;margin:1rem 0;min-height:5.2rem}
+.up .result{color:var(--ok)}.result{color:var(--bad)}
+section{padding-block:3rem;border-top:1px solid var(--line)}
+.main-project{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem 3rem;margin-bottom:2.5rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.pair article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.5rem}
+dl{display:grid;grid-template-columns:10rem 1fr;gap:.7rem 1.5rem;margin:0}
+dt{font-weight:600}dd{margin:0}
+@media (max-width:36rem){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.9rem}.hero{padding-block:2.5rem}}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Kelvin Njiru</h1>
-    <p>Applied Computer Technology student (Networking) at USIU-Africa in Nairobi, building toward DevOps work.</p>
-    <nav class="links" aria-label="Contact and resume">
-      <a href="Kelvin_Njiru_Resume.pdf" download>Download resume</a>
-      <a href="mailto:nyagakevin822@gmail.com">Email</a>
-      <a href="https://github.com/KelvinNjiru">GitHub</a>
-      <a href="https://linkedin.com/in/kelvin-njiru">LinkedIn</a>
-    </nav>
-  </header>
+<header class="bar"><div class="wrap">
+  <a href="#top"><strong>Kelvin Njiru</strong></a>
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-  <h2>Projects</h2>
-  <article>
-    <h3><a href="https://github.com/KelvinNjiru/NetDevOps-CICD-Testbed">BGP CI lab</a></h3>
-    <p>Two routers in Docker, configured from YAML and Jinja2. The GitHub Actions run fails unless the BGP session is established.</p>
-    <pre>Attempt 1: BGP state is Idle
-<b>Attempt 2: BGP state is Established</b></pre>
-    <p class="stack">Docker Compose, FRRouting, Python, GitHub Actions</p>
-  </article>
-  <article>
-    <h3><a href="https://github.com/KelvinNjiru/PacosNetInsight">PacosNetInsight</a></h3>
-    <p>A network traffic dashboard that flags anomalies and forecasts traffic.</p>
-    <p class="stack">Python, Streamlit, scikit-learn, Prophet, Docker</p>
-  </article>
-  <article>
-    <h3><a href="https://github.com/KelvinNjiru/ColdRoute-Hub">ColdRoute Kenya (MVP)</a></h3>
-    <p>A cold-storage booking prototype with USSD access and temperature alerts.</p>
-    <p class="stack">TypeScript, PostgreSQL, Redis, Docker Compose</p>
-  </article>
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>I build networks that test themselves.</h1>
+      <p>I’m Kelvin, an Applied Computer Technology (Networking) student at USIU-Africa in Nairobi. I’m looking for a DevOps internship.</p>
+      <div class="actions">
+        <a class="btn" href="Kelvin_Njiru_Resume.pdf" download>Download resume</a>
+        <a class="btn alt" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="lab up" id="lab">
+      <h3>Try my BGP check</h3>
+      <p class="soft">A simulation of my CI lab. Break router 2’s AS number and see the run fail.</p>
+      <div class="net" aria-hidden="true">
+        <div class="node"><strong>r1</strong><br>AS 65001</div>
+        <div class="link"></div>
+        <div class="node"><strong>r2</strong><br>AS <span id="asn">65002</span></div>
+      </div>
+      <pre aria-live="polite">r1 expects neighbor AS 65002
+<span class="result" id="out">BGP state is Established
+Run passed</span></pre>
+      <button class="btn alt" id="toggle" type="button">Break the config</button>
+    </div>
+  </div>
 
-  <h2>Skills</h2>
-  <p>Docker, GitHub Actions, Git, Python, JavaScript, TypeScript, TCP/IP, BGP</p>
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="main-project">
+      <div>
+        <h3>Containerized BGP CI lab</h3>
+        <p>Two FRRouting routers in Docker, configured from YAML and Jinja2 and applied with Python.</p>
+        <a href="https://github.com/KelvinNjiru/NetDevOps-CICD-Testbed">View the code for the BGP lab</a>
+      </div>
+      <div>
+        <p>GitHub Actions deploys the lab and fails unless the BGP session reaches Established. I tested the check with a deliberate AS mismatch and confirmed the failure in the logs.</p>
+        <p class="soft">Docker Compose, FRRouting, Python, Jinja2, GitHub Actions</p>
+      </div>
+    </article>
+    <div class="pair">
+      <article>
+        <h3>PacosNetInsight</h3>
+        <p>A traffic dashboard that flags anomalies with Isolation Forest and forecasts traffic with Prophet.</p>
+        <p class="soft">Python, Streamlit, scikit-learn, Docker, pytest</p>
+        <a href="https://github.com/KelvinNjiru/PacosNetInsight">View PacosNetInsight</a>
+      </article>
+      <article>
+        <h3>ColdRoute Kenya (MVP)</h3>
+        <p>A cold-storage booking prototype with USSD access and temperature alerts.</p>
+        <p class="soft">TypeScript, PostgreSQL, Redis, Docker Compose</p>
+        <a href="https://github.com/KelvinNjiru/ColdRoute-Hub">View ColdRoute</a>
+      </article>
+    </div>
+  </section>
 
-  <h2>Education</h2>
-  <p>BSc Applied Computer Technology, USIU-Africa. Expected December 2027.</p>
+  <section id="experience">
+    <h2>Experience</h2>
+    <dl>
+      <dt>Dec 2026 to now</dt><dd><strong>Founder and technical lead, NJIRU.</strong> Built its multi-page website and defined its client process.</dd>
+      <dt>Aug 2026 to now</dt><dd><strong>Freelance web developer and technical writer, Upwork.</strong> Build and update websites and manage client delivery.</dd>
+      <dt>2026 to now</dt><dd><strong>Founder and operations manager, Natural Pure Honey.</strong> Orders, customer follow-ups and inventory.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Skills and education</h2>
+    <dl>
+      <dt>DevOps</dt><dd>Docker, Docker Compose, Containerlab, GitHub Actions, Git</dd>
+      <dt>Networking</dt><dd>TCP/IP, BGP, FRRouting, Linux networking</dd>
+      <dt>Code</dt><dd>Python, TypeScript, JavaScript, HTML, CSS</dd>
+      <dt>Education</dt><dd>BSc Applied Computer Technology, USIU-Africa, expected December 2027. Dean’s List, Summer 2026.</dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Have an internship or project in mind?</h2>
+    <div class="actions">
+      <a class="btn" href="mailto:nyagakevin822@gmail.com">Email me</a>
+      <button class="btn alt" id="copy" type="button">Copy email address</button>
+    </div>
+    <p class="actions"><a href="https://github.com/KelvinNjiru">GitHub</a><a href="https://linkedin.com/in/kelvin-njiru">LinkedIn</a></p>
+  </section>
 </main>
+
+<script>
+const $ = id => document.getElementById(id);
+$('toggle').onclick = () => {
+  const up = $('lab').classList.toggle('up');
+  $('asn').textContent = up ? '65002' : '65099';
+  $('out').textContent = up ? 'BGP state is Established\nRun passed' : 'BGP state is Idle\nRun failed: AS mismatch';
+  $('toggle').textContent = up ? 'Break the config' : 'Fix the config';
+};
+$('copy').onclick = async e => {
+  try { await navigator.clipboard.writeText('nyagakevin822@gmail.com'); e.target.textContent = 'Email address copied'; }
+  catch { e.target.textContent = 'nyagakevin822@gmail.com'; }
+};
+</script>
 </body>
 </html>
